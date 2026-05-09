@@ -1,0 +1,85 @@
+<div class="page">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="left" (click)="goHome()">🛡 SDR SECURITY SYSTEM</div>
+    <div class="right">Secure. Verify. Protect.</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- 🔥 SINGLE CENTER CARD (BEFORE VERIFY) -->
+    <div *ngIf="!result" class="single-layout">
+
+      <div class="card left-card">
+
+        <h2>DEVICE VERIFICATION</h2>
+
+        <input [(ngModel)]="deviceId" placeholder="Device ID" />
+        <input [(ngModel)]="apiKey" placeholder="API Key" />
+
+        <button (click)="verify()">VERIFY DEVICE</button>
+
+      </div>
+
+    </div>
+
+    <!-- 🔥 TWO CARDS (AFTER VERIFY) -->
+    <div *ngIf="result" class="double-layout">
+
+      <!-- LEFT -->
+      <div class="card left-card">
+
+        <h2>DEVICE VERIFICATION</h2>
+
+        <input [(ngModel)]="deviceId" />
+        <input [(ngModel)]="apiKey" />
+
+        <button (click)="verify()">VERIFY DEVICE</button>
+
+      </div>
+
+      <!-- RIGHT -->
+      <div class="card result-card">
+
+        <h3 
+          [class.approved]="result.status==='APPROVED'"
+          [class.rejected]="result.status==='REJECTED'">
+          VERIFICATION RESULT
+        </h3>
+
+        <div class="icon"
+          [class.approved]="result.status==='APPROVED'"
+          [class.rejected]="result.status==='REJECTED'">
+          {{ result.status === 'APPROVED' ? '✔' : '✖' }}
+        </div>
+
+        <h2 
+          [class.approved]="result.status==='APPROVED'"
+          [class.rejected]="result.status==='REJECTED'">
+          {{ result.status }}
+        </h2>
+
+        <p *ngIf="result.status==='APPROVED'">
+          Device is valid and authorized.
+        </p>
+
+        <p *ngIf="result.status==='REJECTED'">
+          Device is not authorized.
+        </p>
+
+        <div class="details">
+          <p><b>Device ID:</b> {{ result.deviceId }}</p>
+          <p><b>Organization:</b> {{ result.organization }}</p>
+          <p><b>Status:</b> {{ result.status }}</p>
+          <p><b>Verified At:</b> {{ result.time }}</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

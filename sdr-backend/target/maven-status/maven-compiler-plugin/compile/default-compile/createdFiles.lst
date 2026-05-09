@@ -1,0 +1,6 @@
+com/example/server/AdminController.class
+com/example/server/VerificationLog.class
+com/example/server/ServerApplication.class
+com/example/server/VerificationLogRepository.class
+com/example/server/HelloController.class
+com/example/server/VerificationService.class

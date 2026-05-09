@@ -1,0 +1,36 @@
+<div class="page">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+
+    <!-- 🔥 CLICKABLE LOGO -->
+    <div class="left" (click)="goHome()">
+      🛡 SDR SECURITY SYSTEM
+    </div>
+
+    <div class="right">
+      Secure. Verify. Protect.
+    </div>
+
+  </div>
+
+  <!-- CENTER -->
+  <div class="center">
+
+    <div class="login-card">
+
+      <div class="icon">🔒</div>
+
+      <h2>ADMIN LOGIN</h2>
+      <p>Enter your credentials to access admin dashboard</p>
+
+      <input type="text" placeholder="Username" [(ngModel)]="username" />
+      <input type="password" placeholder="Password" [(ngModel)]="password" />
+
+      <button class="login-btn" (click)="login()">LOGIN</button>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,114 @@
+/* PAGE */
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOP BAR */
+.topbar {
+  height: 70px;
+  background: linear-gradient(90deg, #0f2f1f, #1f4d33);
+  color: white;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 30px;
+  font-weight: 600;
+}
+
+/* HERO BACKGROUND */
+.hero {
+  flex: 1;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url('/bg.jpg') center/cover no-repeat;
+
+  display: flex;
+  justify-content: center;
+
+  align-items: flex-end;   /* 🔥 pushes content down */
+
+  padding-bottom: 120px;   /* 🔥 controls how low */
+}
+
+/* CARDS CONTAINER */
+.cards {
+  display: flex;
+  gap: 40px;
+}
+
+/* CARD BASE */
+.card {
+  width: 300px;
+  padding: 30px;
+  border-radius: 16px;
+
+  text-align: center;
+  color: white;
+
+  backdrop-filter: blur(6px);
+}
+
+/* ADMIN CARD (GREEN) */
+.admin {
+  background: linear-gradient(135deg, rgba(27,58,47,0.95), rgba(46,107,74,0.95));
+}
+
+/* VERIFY CARD (LIGHT) */
+.verify {
+  background: rgba(255,255,255,0.95);
+  color: #1b3a2f;
+}
+
+/* ICON */
+.icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+/* TEXT */
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* BUTTON */
+.card button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+/* ADMIN BUTTON */
+.admin button {
+  background: #3fa36c;
+  color: white;
+}
+
+/* VERIFY BUTTON */
+.verify button {
+  background: #1b3a2f;
+  color: white;
+}
+
+/* FOOTER */
+.footer {
+  height: 40px;
+  background: #0f2f1f;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 12px;
+}

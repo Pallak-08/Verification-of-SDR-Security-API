@@ -1,0 +1,130 @@
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">🛡 SDR SECURITY SYSTEM</div>
+
+    <div class="menu">
+
+      <div 
+        class="menu-item"
+        [class.active]="viewMode === 'dashboard'"
+        (click)="showDashboard()"
+      >
+        🏠 Dashboard
+      </div>
+
+      <div 
+        class="menu-item"
+        [class.active]="viewMode === 'list'"
+        (click)="showDeviceList()"
+      >
+        📋 Device List
+      </div>
+
+      <div class="menu-item" (click)="logout()">
+        🚪 Logout
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <div class="header">
+      <h2>ADMIN DASHBOARD</h2>
+      <p>Manage and register devices for verification</p>
+    </div>
+
+    <div class="content">
+
+      <!-- LEFT CARD (UNCHANGED DESIGN) -->
+      <div class="card left-card">
+
+        <h3>ADD NEW DEVICE</h3>
+
+        <label>Device ID</label>
+        <input [(ngModel)]="deviceId" placeholder="Enter Device ID" />
+
+        <label>API Key</label>
+        <input [(ngModel)]="apiKey" placeholder="Enter API Key" />
+
+        <label>Organization</label>
+        <select [(ngModel)]="organization">
+          <option value="">Select Organization</option>
+          <option>Indian Army</option>
+          <option>Indian Navy</option>
+          <option>Indian Air Force</option>
+        </select>
+
+        <button class="add-btn" (click)="addDevice()">+ ADD DEVICE</button>
+
+      </div>
+
+      <!-- RIGHT CARD (SWITCH CONTENT ONLY) -->
+      <div class="card right-card">
+
+        <!-- DASHBOARD TABLE -->
+        <div *ngIf="viewMode === 'dashboard'">
+
+          <h3>Security Monitoring Dashboard</h3>
+
+          <div class="stats">
+            <span>Total: {{devices.length}}</span>
+            <span class="green">Authorized: {{devices.length}}</span>
+            <span class="red">Rejected: 0</span>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Device</th>
+                <th>Status</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let d of devices">
+                <td>{{ d.deviceId }}</td>
+                <td class="status-active">AUTHORIZED</td>
+                <td>{{ d.time }}</td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+
+        <!-- DEVICE LIST TABLE -->
+        <div *ngIf="viewMode === 'list'">
+
+          <h3>REGISTERED DEVICES</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Device ID</th>
+                <th>API Key</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let d of devices; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ d.deviceId }}</td>
+                <td>{{ d.apiKey }}</td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

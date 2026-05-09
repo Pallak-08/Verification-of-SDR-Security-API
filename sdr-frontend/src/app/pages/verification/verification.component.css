@@ -1,0 +1,113 @@
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f4f6f8;
+}
+
+/* TOPBAR */
+.topbar {
+  height: 70px;
+  background: linear-gradient(90deg, #0f2f1f, #1f4d33);
+  color: white;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🔥 BEFORE CLICK */
+.single-layout {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* 🔥 AFTER CLICK */
+.double-layout {
+  width: 100%;
+  max-width: 1100px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* CARD */
+.card {
+  padding: 40px;
+  border-radius: 20px;
+  width: 100%;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+/* LEFT CARD */
+.left-card {
+  background: linear-gradient(135deg, #1b3a2f, #2e6b4a);
+  color: white;
+  max-width: 600px;
+}
+
+/* INPUT */
+.left-card input {
+  width: 90%;
+  padding: 16px;
+  margin-bottom: 18px;
+
+  border-radius: 12px;
+  border: none;
+
+  text-align: center;
+}
+
+/* BUTTON */
+.left-card button {
+  width: 90%;
+  padding: 16px;
+
+  border-radius: 12px;
+  border: none;
+
+  background: #e6e6e6;
+  color: #1b3a2f;
+
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* RESULT CARD */
+.result-card {
+  background: white;
+  text-align: center;
+}
+
+/* COLORS */
+.approved { color: green; }
+.rejected { color: red; }
+
+/* ICON */
+.icon {
+  font-size: 60px;
+  margin: 15px 0;
+}
+
+/* DETAILS */
+.details {
+  text-align: left;
+  margin-top: 20px;
+}
